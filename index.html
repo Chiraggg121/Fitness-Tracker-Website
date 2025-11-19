@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness & Health Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-dumbbell"></i> FitTracker</h2>
+            <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="#workouts" class="nav-item" data-section="workouts">
+                <i class="fas fa-running"></i> Workouts
+            </a>
+            <a href="#calories" class="nav-item" data-section="calories">
+                <i class="fas fa-utensils"></i> Calories
+            </a>
+            <a href="#water" class="nav-item" data-section="water">
+                <i class="fas fa-tint"></i> Water Intake
+            </a>
+            <a href="#progress" class="nav-item" data-section="progress">
+                <i class="fas fa-chart-line"></i> Progress
+            </a>
+            <a href="#notes" class="nav-item" data-section="notes">
+                <i class="fas fa-sticky-note"></i> Notes
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Fitness & Health Tracker</h1>
+            <div class="header-actions">
+                <span class="date-display" id="dateDisplay"></span>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalCalories">0</h3>
+                        <p>Calories Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tint"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalWater">0</h3>
+                        <p>Glasses of Water</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalWorkouts">0</h3>
+                        <p>Workouts Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalMinutes">0</h3>
+                        <p>Minutes Exercised</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showSection('workouts')">
+                        <i class="fas fa-plus"></i> Add Workout
+                    </button>
+                    <button class="action-btn" onclick="showSection('calories')">
+                        <i class="fas fa-utensils"></i> Log Meal
+                    </button>
+                    <button class="action-btn" onclick="showSection('water')">
+                        <i class="fas fa-tint"></i> Add Water
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workouts Section -->
+        <section id="workouts" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-running"></i> Daily Workout Tracker</h2>
+            </div>
+            <div class="content-card">
+                <form class="workout-form" id="workoutForm">
+                    <div class="form-group">
+                        <label for="workoutName"><i class="fas fa-dumbbell"></i> Workout Name</label>
+                        <input type="text" id="workoutName" placeholder="e.g., Running, Push-ups" required>
+                        <span class="error-message" id="workoutNameError"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workoutDuration"><i class="fas fa-clock"></i> Duration (minutes)</label>
+                            <input type="number" id="workoutDuration" placeholder="30" min="1" required>
+                            <span class="error-message" id="workoutDurationError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="workoutCalories"><i class="fas fa-fire"></i> Calories Burned</label>
+                            <input type="number" id="workoutCalories" placeholder="200" min="0" required>
+                            <span class="error-message" id="workoutCaloriesError"></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Workout
+                    </button>
+                </form>
+
+                <div class="workouts-list" id="workoutsList">
+                    <p class="empty-state">No workouts logged today. Start your fitness journey!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calories Section -->
+        <section id="calories" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-utensils"></i> Calorie Counter</h2>
+            </div>
+            <div class="content-card">
+                <form class="meal-form" id="mealForm">
+                    <div class="form-group">
+                        <label for="mealName"><i class="fas fa-utensils"></i> Meal Name</label>
+                        <input type="text" id="mealName" placeholder="e.g., Grilled Chicken Salad" required>
+                        <span class="error-message" id="mealNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mealCalories"><i class="fas fa-fire"></i> Calories</label>
+                        <input type="number" id="mealCalories" placeholder="350" min="0" required>
+                        <span class="error-message" id="mealCaloriesError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mealTime"><i class="fas fa-clock"></i> Time</label>
+                        <select id="mealTime" required>
+                            <option value="">Select meal time</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                        <span class="error-message" id="mealTimeError"></span>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Meal
+                    </button>
+                </form>
+
+                <div class="meals-list" id="mealsList">
+                    <p class="empty-state">No meals logged today. Track your nutrition!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water Intake Section -->
+        <section id="water" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-tint"></i> Water Intake Tracker</h2>
+            </div>
+            <div class="content-card">
+                <div class="water-tracker-container">
+                    <div class="water-progress-wrapper">
+                        <canvas id="waterProgressCanvas" width="200" height="200"></canvas>
+                        <div class="water-progress-text">
+                            <span id="waterProgressPercent">0%</span>
+                            <span id="waterProgressGlasses">0 / 8</span>
+                        </div>
+                    </div>
+                    <div class="water-controls">
+                        <button class="water-btn" onclick="addWater(1)">
+                            <i class="fas fa-plus"></i> Add 1 Glass
+                        </button>
+                        <button class="water-btn" onclick="addWater(2)">
+                            <i class="fas fa-plus"></i> Add 2 Glasses
+                        </button>
+                        <button class="water-btn secondary" onclick="resetWater()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="water-history" id="waterHistory">
+                        <h3>Today's Intake</h3>
+                        <div id="waterHistoryList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Weekly Progress Chart</h2>
+            </div>
+            <div class="content-card">
+                <div class="chart-container">
+                    <canvas id="progressChart" width="800" height="400"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #4CAF50;"></span>
+                        <span>Calories Consumed</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #FF5722;"></span>
+                        <span>Calories Burned</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #2196F3;"></span>
+                        <span>Water Intake (glasses)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-sticky-note"></i> Notes & Reminders</h2>
+            </div>
+            <div class="content-card">
+                <form class="note-form" id="noteForm">
+                    <div class="form-group">
+                        <label for="noteTitle"><i class="fas fa-heading"></i> Title</label>
+                        <input type="text" id="noteTitle" placeholder="Note title" required>
+                        <span class="error-message" id="noteTitleError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteContent"><i class="fas fa-edit"></i> Content</label>
+                        <textarea id="noteContent" rows="4" placeholder="Write your note or reminder here..." required></textarea>
+                        <span class="error-message" id="noteContentError"></span>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Note
+                    </button>
+                </form>
+
+                <div class="notes-list" id="notesList">
+                    <p class="empty-state">No notes yet. Add your first note!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
